@@ -306,7 +306,7 @@ document.getElementById("semSub").textContent=`Mês a mês · Janeiro–${MESES[
 const tot=RAW.reduce((t,r)=>(t.v+=r[4],t.val+=r[5],t),{v:0,val:0}),tkt=tot.val/tot.v;
 const out=RAW.filter(r=>r[4]&&r[5]/r[4]>5*tkt).map(r=>`${MESES[r[1]-1]}/${r[0]} registra ${brl(r[5])} em ${r[4]} venda(s) (ticket médio de ${brl(r[5]/r[4])})`);
 document.getElementById("foot").innerHTML=`<b>Fonte:</b> Performance_Showroom_Dados_Mensais (aba Dados Mensais), ${SRC_NOTE}, com dados até ${MESES[LAST_M-1]}/${LAST_Y}. Atendimentos: Controle de Atendimentos · Comandas: Controle Mensal de Clientes · Vendas e Valor: CSV Power BI (origem Showroom, status ATIVO, clientes únicos).<br>
-<b>Variações:</b> sempre contra o mesmo período do ano anterior (ex.: Jan–${MES3[LAST_M-1]}/${LAST_Y} vs. Jan–${MES3[LAST_M-1]}/${LAST_Y-1}). ${MESES[LAST_M-1]}/${LAST_Y} ainda está em andamento.<br>
+<b>Variações:</b> sempre contra o mesmo período do ano anterior (ex.: Jan–${MES3[LAST_M-1]}/${LAST_Y} vs. Jan–${MES3[LAST_M-1]}/${LAST_Y-1}). ${(LAST_Y===new Date().getFullYear()&&LAST_M===new Date().getMonth()+1)?MESES[LAST_M-1]+"/"+LAST_Y+" ainda está em andamento.":""}<br>
 ${out.length?`<b>Atenção:</b> ${out.join("; ")}, bem acima do padrão histórico. Vale confirmar na fonte.`:""}`;
 views[document.querySelector('.tab[aria-selected="true"]').dataset.v]();}
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>views[document.querySelector('.tab[aria-selected="true"]').dataset.v]());
